@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiba Fatouaki · BTS SIO option SISR · Portfolio</title>
+<meta name="description" content="Portfolio professionnel de Hiba Fatouaki, étudiante en BTS SIO option SISR à Nexa Digital School (Lyon) : réalisations, compétences, synthèse E5 et veille technologique.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+/* Applique le thème avant l'affichage (évite le flash blanc) */
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<style>
+/* ==========================================================
+   1. VARIABLES : bleu nuit, turquoise, gris argenté, blanc
+   ========================================================== */
+:root {
+  --bg:#f3f6f9; --surface:#ffffff; --surface-2:#eaf0f5; --text:#0b1730; --muted:#51627a; --line:#d8e0e8;
+  --accent:#0a7c74;          /* turquoise foncé : texte et liens sur fond clair */
+  --brand:#14b8a6;           /* turquoise : boutons, repères */
+  --on-brand:#04121f;
+  --ring:rgba(20,184,166,.28); --shadow:0 12px 32px rgba(8,17,31,.08);
+  --font:"Inter","Space Grotesk","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --head:"Space Grotesk","Inter","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --nav-h:64px; color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --bg:#08111f; --surface:#0f1b2f; --surface-2:#14233b; --text:#e8eef6; --muted:#9db0c7; --line:#1f3050;
+  --accent:#2dd4bf; --brand:#2dd4bf; --ring:rgba(45,212,191,.25); --shadow:0 12px 32px rgba(0,0,0,.35); color-scheme:dark;
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+*,*::before,*::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.65; -webkit-font-smoothing:antialiased; }
+body.lock { overflow:hidden; }
+h1,h2,h3,h4,h5 { font-family:var(--head); line-height:1.15; margin:0; letter-spacing:-.02em; }
+p { margin:0 0 .8rem; }
+a { color:var(--accent); text-underline-offset:3px; }
+code { font-family:var(--mono); font-size:.88em; background:var(--surface-2); padding:.08rem .38rem; border-radius:6px; }
+:focus-visible { outline:3px solid var(--brand); outline-offset:3px; border-radius:8px; }
+.ic { width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.skip { position:absolute; left:1rem; top:-4rem; background:var(--brand); color:var(--on-brand); padding:.6rem 1rem; border-radius:10px; z-index:100; font-weight:600; }
+.skip:focus { top:1rem; }
+.wrap { width:min(1080px,100% - 2.4rem); margin-inline:auto; }
+.muted { color:var(--muted); }
+
+/* ==========================================================
+   3. NAVIGATION FIXE (verre dépoli)
+   ========================================================== */
+.nav { position:fixed; inset:0 0 auto 0; z-index:50; height:var(--nav-h); padding-top:env(safe-area-inset-top,0px); box-sizing:content-box;
+  background:color-mix(in srgb,var(--bg) 78%,transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.nav .wrap { height:var(--nav-h); display:flex; align-items:center; gap:1.4rem; }
+.brand { display:flex; align-items:center; gap:.7rem; color:var(--text); text-decoration:none; font-family:var(--head); font-weight:600; letter-spacing:-.01em; }
+.brand i { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; font-style:normal; font-size:.82rem; font-weight:700; color:#04121f;
+  background:linear-gradient(135deg,#7ff0e1,#14b8a6 60%,#0d8f87); }
+.links { display:flex; gap:.2rem; margin-left:auto; }
+.links a { position:relative; padding:.5rem .8rem; border-radius:10px; color:var(--muted); text-decoration:none; font-size:.92rem; font-weight:500; transition:color .2s,background .2s; }
+.links a:hover { color:var(--text); background:var(--surface-2); }
+.links a.on { color:var(--text); }
+.links a.on::after { content:""; position:absolute; left:.8rem; right:.8rem; bottom:.2rem; height:2px; border-radius:2px; background:var(--brand); }
+.icon-btn { display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text); cursor:pointer; transition:border-color .2s,transform .2s; }
+.icon-btn:hover { border-color:var(--brand); transform:translateY(-1px); }
+#theme .i-sun { display:none; } :root[data-theme="dark"] #theme .i-sun { display:block; } :root[data-theme="dark"] #theme .i-moon { display:none; }
+#menu { display:none; }
+@media (max-width:860px) {
+  #menu { display:grid; margin-left:auto; }
+  .links { position:absolute; top:calc(var(--nav-h) + env(safe-area-inset-top,0px)); left:0; right:0; flex-direction:column; margin:0; padding:.6rem 1.2rem 1rem;
+    background:var(--bg); border-bottom:1px solid var(--line); display:none; }
+  .nav.open .links { display:flex; }
+  .links a { padding:.8rem .6rem; }
+  .links a.on::after { display:none; } .links a.on { color:var(--accent); }
+}
+
+/* ==========================================================
+   4. ACCUEIL : fond bleu nuit, halo turquoise discret
+   ========================================================== */
+.hero { position:relative; overflow:hidden; color:#e8eef6; min-height:min(100svh,860px); display:flex; align-items:center; padding:calc(var(--nav-h) + 3rem) 0 4rem;
+  background:radial-gradient(60% 55% at 82% 18%,rgba(20,184,166,.18),transparent 70%),radial-gradient(50% 45% at 8% 92%,rgba(130,160,205,.14),transparent 70%),linear-gradient(180deg,#060d1b,#0b1a33); }
+.hero::before { content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(190,210,235,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(190,210,235,.06) 1px,transparent 1px); background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(70% 65% at 55% 40%,#000,transparent); mask-image:radial-gradient(70% 65% at 55% 40%,#000,transparent); }
+.hero .wrap { position:relative; display:grid; grid-template-columns:1.1fr .9fr; gap:2.5rem; align-items:center; }
+.eyebrow { margin:0 0 .8rem; font-family:var(--mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+.hero .eyebrow { color:#5eead4; }
+.hero h1 { font-size:clamp(2.8rem,7vw,5rem); font-weight:700; letter-spacing:-.035em; background:linear-gradient(120deg,#ffffff 20%,#c3cedb 70%,#7fe3d6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero .sub { margin:1.1rem 0 .5rem; font-family:var(--head); font-size:clamp(1.15rem,2.4vw,1.5rem); color:#dbe4ef; }
+.hero .school { text-wrap:balance; margin:0 0 1.4rem; color:#9fb2c9; font-size:.98rem; }
+.hero .lead { max-width:52ch; color:#b6c4d6; font-size:1.05rem; margin-bottom:1.8rem; }
+.btns { display:flex; flex-wrap:wrap; gap:.8rem; }
+.btn { display:inline-flex; align-items:center; gap:.55rem; padding:.8rem 1.3rem; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--text);
+  font:600 .95rem var(--font); text-decoration:none; cursor:pointer; transition:transform .2s,box-shadow .2s,border-color .2s,background .2s; }
+.btn:hover { transform:translateY(-2px); border-color:var(--brand); }
+.btn.primary { background:var(--brand); border-color:var(--brand); color:var(--on-brand); box-shadow:0 8px 22px rgba(20,184,166,.28); }
+.btn.primary:hover { box-shadow:0 12px 28px rgba(20,184,166,.4); }
+.hero .btn:not(.primary) { color:#e8eef6; border-color:rgba(200,215,235,.28); }
+.pills { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:2rem; padding:0; list-style:none; }
+.pills li { display:inline-flex; align-items:center; gap:.5rem; padding:.4rem .8rem; border-radius:999px; font-size:.85rem; color:#c9d5e3; border:1px solid rgba(200,215,235,.2); background:rgba(255,255,255,.04); }
+.pills .ic { color:#5eead4; }
+.hero-art { padding:1.2rem; border-radius:24px; border:1px solid rgba(200,215,235,.16); background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)); backdrop-filter:blur(6px); box-shadow:0 30px 60px rgba(0,0,0,.35); }
+.hero-svg { display:block; width:100%; height:auto; }
+.g-ring { fill:none; stroke:rgba(190,210,235,.18); stroke-dasharray:3 7; } .g-l { stroke:rgba(190,210,235,.5); stroke-width:1.5; } .g-l2 { stroke:rgba(190,210,235,.28); }
+.g-n { fill:#0b1a33; stroke:#5eead4; stroke-width:1.6; } .g-d { fill:#5eead4; } .g-p { fill:#0b1a33; stroke:rgba(190,210,235,.6); }
+.g-c { fill:#0b1a33; stroke:#5eead4; stroke-width:2; } .g-core { fill:rgba(94,234,212,.25); stroke:#5eead4; }
+@media (max-width:860px) { .hero .wrap { grid-template-columns:1fr; } .hero-art { max-width:420px; } }
+
+/* ==========================================================
+   5. SECTIONS ET CARTES
+   ========================================================== */
+section { padding:clamp(4rem,9vw,6.5rem) 0; scroll-margin-top:var(--nav-h); }
+.head { max-width:62ch; margin-bottom:2.4rem; }
+.head h2 { font-size:clamp(1.9rem,4vw,2.6rem); font-weight:700; }
+.head p { margin-top:.8rem; color:var(--muted); }
+.alt { background:var(--surface-2); }
+.grid { display:grid; gap:1.1rem; }
+.g3 { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+.card { position:relative; padding:1.5rem; border:1px solid var(--line); border-radius:var(--radius,18px); background:var(--surface); box-shadow:var(--shadow); overflow:hidden; transition:transform .25s,border-color .25s; }
+.card::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s; background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),var(--ring),transparent 70%); }
+.card:hover { transform:translateY(-4px); border-color:color-mix(in srgb,var(--brand) 55%,var(--line)); }
+.card:hover::before { opacity:1; }
+.card > * { position:relative; }
+.tile { display:grid; place-items:center; width:46px; height:46px; margin-bottom:1rem; border-radius:13px; color:var(--accent); background:var(--surface-2); border:1px solid var(--line); }
+.tile .ic { width:1.5rem; height:1.5rem; }
+.card h3 { font-size:1.15rem; margin-bottom:.7rem; }
+.tags,.chips { display:flex; flex-wrap:wrap; gap:.4rem; margin:0; padding:0; list-style:none; }
+.tags li,.chips li { padding:.22rem .7rem; border-radius:999px; font-size:.82rem; font-weight:500; color:var(--accent); background:color-mix(in srgb,var(--brand) 12%,transparent); border:1px solid color-mix(in srgb,var(--brand) 28%,transparent); transition:background .2s,transform .2s; }
+.tags li:hover { background:color-mix(in srgb,var(--brand) 22%,transparent); transform:translateY(-1px); }
+.chips li { border-radius:10px; }
+.chips { flex-direction:column; align-items:flex-start; }
+
+.about { display:grid; grid-template-columns:1.2fr .8fr; gap:2.5rem; align-items:start; }
+@media (max-width:860px) { .about { grid-template-columns:1fr; } }
+.timeline { margin:0; padding:0 0 0 1.3rem; list-style:none; border-left:2px solid var(--line); }
+.timeline li { position:relative; padding:0 0 1.5rem 1.1rem; }
+.timeline li::before { content:""; position:absolute; left:-1.72rem; top:.45rem; width:11px; height:11px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 4px var(--bg); }
+.timeline time { font-family:var(--mono); font-size:.8rem; color:var(--muted); }
+.timeline h3 { font-size:1.05rem; margin:.1rem 0; }
+
+.tp .meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; font-family:var(--mono); font-size:.78rem; color:var(--muted); }
+.tp .meta .tile { margin:0; }
+.tp h3 { font-size:1.2rem; }
+.tp .pitch { color:var(--muted); font-size:.95rem; margin:.5rem 0 1rem; }
+.tp .tags { margin-bottom:1.4rem; }
+.tp .btn { margin-top:auto; }
+.tp { display:flex; flex-direction:column; }
+
+.table-wrap { position:relative; overflow-x:auto; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+table { width:100%; border-collapse:collapse; font-size:.92rem; }
+th,td { position:relative; padding:.85rem 1rem; border-bottom:1px solid var(--line); text-align:center; }
+thead th { background:var(--surface-2); font-family:var(--head); font-size:.85rem; color:var(--muted); white-space:nowrap; }
+tbody tr:last-child th,tbody tr:last-child td { border-bottom:0; }
+tbody th { text-align:left; font-weight:500; min-width:260px; }
+.num { display:inline-block; min-width:2rem; margin-right:.6rem; font-family:var(--mono); font-size:.78rem; color:var(--accent); }
+td.on .ic { width:1.1rem; height:1.1rem; padding:3px; box-sizing:content-box; border-radius:50%; color:var(--on-brand); background:var(--brand); stroke-width:2.4; }
+td.off { color:var(--muted); }
+table.plain th,table.plain td { text-align:left; padding:.6rem .8rem; font-size:.86rem; }
+table.plain { min-width:520px; }
+.e5 { display:flex; gap:1.4rem; align-items:center; flex-wrap:wrap; margin-top:1.4rem; }
+.e5 .tile { margin:0; width:56px; height:56px; }
+.e5 .txt { flex:1 1 320px; } .e5 .txt p { margin:.2rem 0 0; color:var(--muted); font-size:.93rem; }
+.e5 .txt strong { font-family:var(--head); font-size:1.1rem; }
+
+.veille dl { margin:0; } .veille dt { margin-top:1rem; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.veille dd { margin:.25rem 0 0; font-size:.95rem; } .veille dd p { margin:0 0 .5rem; }
+.veille .src a { display:inline-flex; gap:.35rem; align-items:center; }
+
+.contact { text-align:center; }
+.contact .head { margin-inline:auto; }
+.contact .btns { justify-content:center; }
+footer { padding:2rem 0 calc(2rem + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; text-align:center; }
+#top { position:fixed; right:max(1.2rem,env(safe-area-inset-right,0px)); bottom:max(1.2rem,env(safe-area-inset-bottom,0px)); z-index:40; width:46px; height:46px; opacity:0; transform:translateY(12px); pointer-events:none; box-shadow:var(--shadow); transition:opacity .25s,transform .25s,border-color .2s; }
+#top.show { opacity:1; transform:none; pointer-events:auto; }
+
+/* ==========================================================
+   6. FENÊTRE « DÉCOUVRIR LE PROJET »
+   ========================================================== */
+dialog.modal { width:min(900px,100% - 1.6rem); max-height:min(90svh,920px); padding:0; border:1px solid var(--line); border-radius:22px; background:var(--surface); color:var(--text); box-shadow:0 40px 90px rgba(0,0,0,.45); overflow:hidden; }
+dialog.modal[open] { display:flex; animation:pop .28s cubic-bezier(.2,.8,.2,1); }
+dialog.modal::backdrop { background:rgba(4,10,20,.66); backdrop-filter:blur(5px); }
+.modal-in { display:flex; flex-direction:column; width:100%; min-height:0; }
+.modal-h { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; padding:1.4rem 1.6rem 1.1rem; border-bottom:1px solid var(--line); }
+.modal-h h3 { font-size:clamp(1.25rem,3vw,1.7rem); }
+.modal-b { overflow-y:auto; padding:1.2rem 1.6rem 2rem; overscroll-behavior:contain; }
+.modal-b h4 { margin:1.6rem 0 .6rem; font-family:var(--mono); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+.modal-b h4:first-child { margin-top:.4rem; }
+.modal-b h5 { margin:1.4rem 0 .6rem; font-size:1rem; }
+.modal-b ul,.modal-b ol { margin:.2rem 0 .8rem; padding-left:1.2rem; } .modal-b li { margin-bottom:.3rem; }
+.modal-b .steps li::marker { color:var(--accent); font-weight:600; }
+.modal-b .chips,.modal-b .tags { padding:0; } .modal-b .tags li,.modal-b .chips li { margin:0; }
+.callout { margin:1rem 0; padding:1rem 1.2rem; border-radius:14px; border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line)); background:color-mix(in srgb,var(--brand) 8%,var(--surface)); font-size:.93rem; }
+.figs { display:grid; gap:1rem; }
+figure { margin:1rem 0; } figure img { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line); background:#0c0c0c; }
+figcaption,.note { margin-top:.5rem; font-size:.82rem; color:var(--muted); }
+.svg-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); }
+.svg-wrap svg { display:block; width:100%; min-width:780px; height:auto; }
+.sw { fill:color-mix(in srgb,var(--brand) 14%,var(--surface)); stroke:var(--brand); stroke-width:2; } .pc { fill:var(--surface); stroke:var(--muted); }
+.lk { fill:none; stroke:var(--brand); stroke-width:2; } .lk2 { stroke:var(--muted); stroke-width:1.5; }
+svg .t { fill:var(--text); font:600 13px var(--font); } svg .t2 { fill:var(--muted); font:12px var(--font); } svg .t3 { fill:var(--text); font:11px var(--font); }
+@keyframes pop { from { opacity:0; transform:translateY(14px) scale(.98); } }
+
+/* ==========================================================
+   7. ANIMATIONS DISCRÈTES AU DÉFILEMENT
+   ========================================================== */
+.js .reveal { opacity:0; transform:translateY(18px); transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s); }
+.js .reveal.in { opacity:1; transform:none; }
+.hero .rise { animation:rise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay:var(--d,0s); }
+@keyframes rise { from { opacity:0; transform:translateY(22px); } }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none !important; transition:none !important; }
+  .js .reveal { opacity:1; transform:none; }
+}
+@media (max-width:600px) { .modal-h,.modal-b { padding-inline:1.1rem; } th,td { padding:.7rem .5rem; } tbody th { min-width:0; } .num { display:block; margin:0 0 .1rem; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6.2 17M12 11.5l5.8 5.5"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M12 7h5M12 17h5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol><symbol id="i-container" viewBox="0 0 24 24"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.5v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 11 13M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol></svg>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<nav class="nav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="brand" href="#accueil" aria-label="Hiba Fatouaki, retour à l’accueil"><i aria-hidden="true">HF</i>Hiba Fatouaki</a>
+    <div class="links" id="links">
+      <a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#realisations">Réalisations</a>
+      <a href="#e5">Synthèse E5</a><a href="#veille">Veille</a><a href="#contact">Contact</a>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="Activer le mode sombre"><svg class="ic i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ic i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+    <button class="icon-btn" id="menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="links"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+  </div>
+</nav>
+
+<header class="hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rise">Portfolio professionnel</p>
+      <h1 class="rise" style="--d:.08s">Hiba Fatouaki</h1>
+      <p class="sub rise" style="--d:.16s">BTS SIO option SISR · 1re année</p>
+      <p class="school rise" style="--d:.2s">Solutions d’Infrastructure, Systèmes et Réseaux · Nexa Digital School, Lyon · 2026-2027</p>
+      <p class="lead rise" style="--d:.26s">Je développe mes compétences en administration des systèmes, réseaux informatiques et cybersécurité.</p>
+      <div class="btns rise" style="--d:.34s">
+        <a class="btn primary" href="#realisations">Découvrir mes réalisations <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn" href="#contact">Me contacter</a>
+      </div>
+      <ul class="pills rise" style="--d:.42s"><li><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-network"/></svg>Réseaux</li><li><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-server"/></svg>Systèmes</li><li><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Cybersécurité</li></ul>
+    </div>
+    <div class="hero-art rise" style="--d:.3s"><svg viewBox="0 0 420 340" aria-hidden="true" class="hero-svg"><circle cx="210" cy="170" r="150" class="g-ring"/><line x1="210" y1="170" x2="210" y2="50" class="g-l"/><circle cx="210" cy="50" r="15" class="g-n"/><circle cx="210" cy="50" r="4" class="g-d"/><line x1="210" y1="50" x2="196" y2="19" class="g-l2"/><circle cx="196" cy="19" r="4.5" class="g-p"/><line x1="210" y1="50" x2="224" y2="19" class="g-l2"/><circle cx="224" cy="19" r="4.5" class="g-p"/><line x1="210" y1="170" x2="314" y2="110" class="g-l"/><circle cx="314" cy="110" r="15" class="g-n"/><circle cx="314" cy="110" r="4" class="g-d"/><line x1="314" y1="110" x2="334" y2="82" class="g-l2"/><circle cx="334" cy="82" r="4.5" class="g-p"/><line x1="314" y1="110" x2="348" y2="106" class="g-l2"/><circle cx="348" cy="106" r="4.5" class="g-p"/><line x1="210" y1="170" x2="314" y2="230" class="g-l"/><circle cx="314" cy="230" r="15" class="g-n"/><circle cx="314" cy="230" r="4" class="g-d"/><line x1="314" y1="230" x2="348" y2="234" class="g-l2"/><circle cx="348" cy="234" r="4.5" class="g-p"/><line x1="314" y1="230" x2="334" y2="258" class="g-l2"/><circle cx="334" cy="258" r="4.5" class="g-p"/><line x1="210" y1="170" x2="210" y2="290" class="g-l"/><circle cx="210" cy="290" r="15" class="g-n"/><circle cx="210" cy="290" r="4" class="g-d"/><line x1="210" y1="290" x2="224" y2="321" class="g-l2"/><circle cx="224" cy="321" r="4.5" class="g-p"/><line x1="210" y1="290" x2="196" y2="321" class="g-l2"/><circle cx="196" cy="321" r="4.5" class="g-p"/><line x1="210" y1="170" x2="106" y2="230" class="g-l"/><circle cx="106" cy="230" r="15" class="g-n"/><circle cx="106" cy="230" r="4" class="g-d"/><line x1="106" y1="230" x2="86" y2="258" class="g-l2"/><circle cx="86" cy="258" r="4.5" class="g-p"/><line x1="106" y1="230" x2="72" y2="234" class="g-l2"/><circle cx="72" cy="234" r="4.5" class="g-p"/><line x1="210" y1="170" x2="106" y2="110" class="g-l"/><circle cx="106" cy="110" r="15" class="g-n"/><circle cx="106" cy="110" r="4" class="g-d"/><line x1="106" y1="110" x2="72" y2="106" class="g-l2"/><circle cx="72" cy="106" r="4.5" class="g-p"/><line x1="106" y1="110" x2="86" y2="82" class="g-l2"/><circle cx="86" cy="82" r="4.5" class="g-p"/><circle cx="210" cy="170" r="30" class="g-c"/><rect x="198" y="160" width="24" height="20" rx="4" class="g-core"/></svg></div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section id="apropos">
+    <div class="wrap about">
+      <div class="reveal">
+        <p class="eyebrow">À propos</p>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.6rem)">Étudiante en infrastructure, systèmes et réseaux</h2>
+        <p style="margin-top:1.2rem">Je suis étudiante en première année de BTS Services Informatiques aux Organisations, option Solutions d’Infrastructure, Systèmes et Réseaux, à Nexa Digital School à Lyon.</p>
+        <p class="muted">Au cours de ma formation, je développe mes compétences en administration des systèmes, réseaux informatiques et cybersécurité. Je souhaite approfondir mes connaissances techniques et acquérir de l’expérience professionnelle dans le domaine informatique.</p>
+      </div>
+      <ol class="timeline reveal" style="--d:.1s">
+        <li><time>2026 – en cours</time><h3>BTS SIO option SISR</h3><span class="muted">Nexa Digital School, Lyon</span></li>
+        <li><time>2026</time><h3>Baccalauréat</h3><span class="muted">Obtenu au Maroc, filière Sciences physiques</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="competences" class="alt">
+    <div class="wrap">
+      <div class="head reveal"><p class="eyebrow">Compétences</p><h2>Outils et technologies abordés</h2></div>
+      <div class="grid g3"><article class="card reveal" style="--d:0.00s"><span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-server"/></svg></span><h3>Systèmes</h3><ul class="tags"><li>Linux</li><li>Debian</li><li>Ubuntu</li><li>Windows Server</li></ul></article><article class="card reveal" style="--d:0.06s"><span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-network"/></svg></span><h3>Réseaux</h3><ul class="tags"><li>Adressage IP</li><li>Réseaux LAN</li><li>Wireshark</li></ul></article><article class="card reveal" style="--d:0.12s"><span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-container"/></svg></span><h3>Services et conteneurs</h3><ul class="tags"><li>GLPI</li><li>Docker</li></ul></article><article class="card reveal" style="--d:0.18s"><span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg></span><h3>Scripts et sauvegarde</h3><ul class="tags"><li>PowerShell</li><li>Bash</li><li>Sauvegarde et restauration</li></ul></article><article class="card reveal" style="--d:0.24s"><span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-code"/></svg></span><h3>Web et programmation</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>PHP</li><li>Python</li></ul></article></div>
+    </div>
+  </section>
+
+  <section id="realisations">
+    <div class="wrap">
+      <div class="head reveal"><p class="eyebrow">Réalisations</p><h2>Trois travaux pratiques</h2><p>Ouvre chaque projet pour consulter le contexte, les objectifs, les outils, les manipulations et les compétences mobilisées.</p></div>
+      <div class="grid g3"><article class="card tp reveal" style="--d:0.00s"><div class="meta"><span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-network"/></svg></span><span>TP 1 · 5 octobre 2026</span></div><h3>Configuration et diagnostic de l’adressage IP</h3><p class="pitch">Relever les paramètres réseau d’un poste Windows et vérifier sa connectivité.</p><ul class="tags"><li>ipconfig</li><li>ping</li><li>IPv4</li></ul><button class="btn primary" data-open="tp1" aria-haspopup="dialog">Découvrir le projet <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button></article><article class="card tp reveal" style="--d:0.08s"><div class="meta"><span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-server"/></svg></span><span>TP 2 · 6 octobre 2026</span></div><h3>Conception et mise en production d’un réseau LAN</h3><p class="pitch">Mettre en réseau 30 postes répartis en six îlots, résoudre le blocage entre sous-réseaux et déployer trois services.</p><ul class="tags"><li>LAN</li><li>/27 → /24</li><li>TCP · UDP</li></ul><button class="btn primary" data-open="tp2" aria-haspopup="dialog">Découvrir le projet <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button></article><article class="card tp reveal" style="--d:0.16s"><div class="meta"><span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-container"/></svg></span><span>TP 3 · 9 novembre 2026</span></div><h3>Installation de GLPI avec Docker et gestion du parc informatique</h3><p class="pitch">Atelier GLPI sous Docker pour centraliser l’inventaire et le suivi des incidents d’une entreprise fictive.</p><ul class="tags"><li>Docker</li><li>GLPI</li><li>MariaDB</li></ul><button class="btn primary" data-open="tp3" aria-haspopup="dialog">Découvrir le projet <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button></article></div>
+    </div>
+  </section>
+
+  <section id="e5" class="alt">
+    <div class="wrap">
+      <div class="head reveal"><p class="eyebrow">Épreuve E5</p><h2>Synthèse des compétences</h2><p>Les six compétences du référentiel face aux trois réalisations.</p></div>
+      <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Matrice de compétences E5">
+        <table><thead><tr><th scope="col" style="text-align:left">Compétence</th><th scope="col">TP 1</th><th scope="col">TP 2</th><th scope="col">TP 3</th></tr></thead><tbody><tr><th scope="row"><span class="num">C1</span>Gérer le patrimoine informatique</th><td class="on"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr">Oui</span></td><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td><td class="on"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr">Oui</span></td></tr><tr><th scope="row"><span class="num">C2</span>Répondre aux incidents et aux demandes d’assistance et d’évolution</th><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td><td class="on"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr">Oui</span></td><td class="on"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr">Oui</span></td></tr><tr><th scope="row"><span class="num">C3</span>Développer la présence en ligne de l’organisation</th><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td></tr><tr><th scope="row"><span class="num">C4</span>Travailler en mode projet</th><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td><td class="on"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr">Oui</span></td><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td></tr><tr><th scope="row"><span class="num">C5</span>Mettre à disposition des utilisateurs un service informatique</th><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td><td class="on"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr">Oui</span></td><td class="on"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr">Oui</span></td></tr><tr><th scope="row"><span class="num">C6</span>Organiser son développement professionnel</th><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td><td class="off"><span aria-hidden="true">–</span><span class="sr">Non</span></td></tr></tbody></table>
+      </div>
+      <div class="card e5 reveal">
+        <span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-file"/></svg></span>
+        <div class="txt"><strong>Tableau de synthèse des réalisations professionnelles</strong><p>BTS SIO option SISR, session 2026 · PDF de 2 pages, 56 Ko, version publique sans numéro de candidat.</p></div>
+        <div class="btns">
+          <a class="btn primary" href="tableau-synthese-e5.pdf" target="_blank" rel="noopener noreferrer">Consulter <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr"> (PDF, nouvel onglet)</span></a>
+          <a class="btn" href="tableau-synthese-e5.pdf" download="Tableau-synthese-E5-Fatouaki-Hiba.pdf"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Télécharger</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="veille">
+    <div class="wrap">
+      <div class="head reveal"><p class="eyebrow">Veille technologique</p><h2>Deux sujets suivis</h2></div>
+      <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+        <article class="card veille reveal">
+          <span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><h3>Cybersécurité et attaques par ransomware</h3>
+          <dl>
+            <dt>Ce que j’en retiens</dt>
+            <dd><p>Un ransomware est un logiciel malveillant qui peut bloquer l’accès aux données d’une entreprise et réclamer une rançon. Pour limiter les risques, il est important de mettre à jour les systèmes, de sensibiliser les utilisateurs et de réaliser régulièrement des sauvegardes déconnectées du réseau.</p><p>Cette veille me permet de mieux comprendre l’importance de la protection des infrastructures informatiques.</p></dd>
+            <dt>Date de consultation</dt><dd>9 décembre 2026</dd>
+            <dt>Source</dt><dd class="src">Cybermalveillance.gouv.fr · <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/rancongiciels-ransomwares" target="_blank" rel="noopener noreferrer">fiche réflexe « Rançongiciels (ransomwares) »<svg class="ic " aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr"> (nouvel onglet)</span></a></dd>
+          </dl>
+        </article>
+        <article class="card veille reveal" style="--d:.1s">
+          <span class="tile"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-container"/></svg></span><h3>Virtualisation et conteneurisation avec Docker</h3>
+          <dl>
+            <dt>Ce que j’en retiens</dt>
+            <dd><p>Docker permet de déployer des applications dans des environnements isolés appelés conteneurs. Contrairement aux machines virtuelles classiques, les conteneurs partagent un même noyau système, ce qui les rend généralement plus légers.</p><p>Cette technologie facilite l’installation et la gestion des services informatiques, comme GLPI dans le cadre de ma formation.</p></dd>
+            <dt>Date de consultation</dt><dd>9 décembre 2026</dd>
+            <dt>Source</dt><dd class="src">Documentation officielle Docker · <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener noreferrer">« What is a container? »<svg class="ic " aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr"> (nouvel onglet)</span></a></dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt contact">
+    <div class="wrap">
+      <div class="head reveal"><p class="eyebrow">Contact</p><h2>Échangeons</h2><p>Une question ou une opportunité ? Écris-moi.</p></div>
+      <div class="btns reveal" style="--d:.1s">
+        <a class="btn primary" href="mailto:fatouakihiba@gmail.com"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>fatouakihiba@gmail.com</a>
+        <a class="btn" href="tel:+33766396898"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>07 66 39 68 98</a>
+        <!-- Quand ton compte GitHub existe, ajoute ici : <a class="btn" href="https://github.com/TON-PSEUDO" target="_blank" rel="noopener noreferrer">GitHub</a> -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Hiba Fatouaki · BTS SIO option SISR · Nexa Digital School, Lyon</div></footer>
+
+<dialog class="modal" id="tp1" aria-labelledby="tp1-t"><div class="modal-in"><header class="modal-h"><div><p class="eyebrow">TP 1 · 5 octobre 2026</p><h3 id="tp1-t">Configuration et diagnostic de l’adressage IP</h3></div><button class="icon-btn" data-close aria-label="Fermer la fenêtre"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></header><div class="modal-b"><h4>Contexte</h4><p>TP de découverte des réseaux informatiques réalisé en formation. La manipulation décrite ici a été reproduite le 5 décembre 2026.</p><h4>Objectifs</h4><ul><li>Comprendre l’adressage IP, configurer un réseau local et vérifier la communication entre les machines.</li><li>Identifier les paramètres réseau d’un ordinateur et vérifier sa connectivité.</li></ul><h4>Outils</h4><ul class="tags"><li>Windows</li><li>Invite de commandes</li><li>ipconfig</li><li>ping</li></ul><p class="muted">Matériel du TP : ordinateurs, câbles RJ45, switch.</p><h4>Principales manipulations</h4><p>Lors du TP : configuration IP, tests de connectivité et diagnostic réseau. Sur la manipulation reproduite :</p><ul><li><code>ipconfig</code> affiche la configuration du poste : adresse IPv4 <strong>172.20.10.2</strong>, masque <strong>255.255.255.240</strong>, passerelle par défaut <strong>172.20.10.1</strong>.</li><li><code>ping 8.8.8.8</code> teste la connectivité : <strong>4 paquets envoyés, 4 reçus, aucune perte</strong>, temps de réponse moyen de <strong>70 ms</strong>.</li></ul><div class="figs"><figure><img src="assets/r1-ipconfig.png" alt="Capture de l’invite de commandes Windows après la commande ipconfig, affichant les cartes réseau et l’adresse IPv4 172.20.10.2 de la carte Wi-Fi" loading="lazy" width="1105" height="677"><figcaption>ipconfig : l’adresse IPv4 de la carte Wi-Fi est 172.20.10.2 (manipulation reproduite le 5 décembre 2026).</figcaption></figure><figure><img src="assets/r1-ping.png" alt="Capture de l’invite de commandes Windows après la commande ping 8.8.8.8 : 4 paquets envoyés, 4 reçus, 0 % de perte, moyenne de 70 ms" loading="lazy" width="767" height="308"><figcaption>ping 8.8.8.8 : 4 paquets envoyés, 4 reçus, moyenne de 70 ms (manipulation reproduite le 5 décembre 2026).</figcaption></figure></div><h4>Compétences mobilisées</h4><ul class="chips"><li>C1 · Gérer le patrimoine informatique</li></ul><p class="muted">Identification des paramètres réseau et vérification de la connectivité d’un équipement informatique.</p></div></div></dialog><dialog class="modal" id="tp2" aria-labelledby="tp2-t"><div class="modal-in"><header class="modal-h"><div><p class="eyebrow">TP 2 · 6 octobre 2026</p><h3 id="tp2-t">Conception et mise en production d’un réseau LAN</h3></div><button class="icon-btn" data-close aria-label="Fermer la fenêtre"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></header><div class="modal-b"><h4>Contexte</h4><p>Projet collectif de première année de BTS SIO SISR. Le client fictif GSB organise un événement interne et commande un réseau local pour une salle de 30 postes répartis en six îlots, ainsi que trois services de jeux en réseau.</p><h4>Objectifs</h4><ul><li>Mettre en réseau 30 ordinateurs répartis en six îlots.</li><li>Configurer les paramètres IPv4.</li><li>Interconnecter les switches sans créer de boucle.</li><li>Résoudre les problèmes de communication entre les sous-réseaux.</li><li>Déployer des services informatiques.</li><li>Documenter l’infrastructure réseau.</li></ul><h4>Outils</h4><ul class="tags"><li>Windows</li><li>Switches</li><li>Câbles RJ45</li><li>ipconfig</li><li>ping</li><li>netstat</li><li>Teeworlds</li><li>Hedgewars</li><li>Luanti</li></ul><h4>Principales manipulations</h4><ol class="steps"><li>Câblage des ordinateurs et des switches, un switch par îlot.</li><li>Calcul des adresses IP et configuration des sous-réseaux en /27 (masque 255.255.255.224), puis tests au sein de chaque îlot.</li><li>Interconnexion des switches en étoile, sans boucle.</li><li>Diagnostic du blocage entre les îlots, puis passage du masque /27 au /24 (255.255.255.0) sans modifier les adresses IP.</li><li>Tests de connectivité et préparation du cahier de recette.</li><li>Déploiement des trois services, observation du trafic TCP et UDP avec <code>netstat</code>, puis remise en état du matériel.</li></ol><div class="callout"><strong>Pourquoi le /24 débloque la communication.</strong> Avec un masque /27, un poste ne considère comme « local » que son bloc de 32 adresses ; les autres îlots sont « ailleurs » et exigent une passerelle, or le client ne fournit aucun routeur. Les six sous-réseaux appartiennent tous à 192.168.100.0/24 : avec le masque /24, tous les postes sont dans le même réseau et se joignent directement à travers les switches, sans changer aucune adresse IP.</div><h5>Plan d’adressage</h5><div class="table-wrap" tabindex="0" role="region" aria-label="Plan d’adressage"><table class="plain"><thead><tr><th scope="col">Îlot</th><th scope="col">Sous-réseau initial</th><th scope="col">Postes (PC 1 à 5)</th><th scope="col">Service</th></tr></thead><tbody><tr><td>1</td><td>192.168.100.0/27</td><td>192.168.100.11 à .15</td><td>Teeworlds · 8303/UDP</td></tr><tr><td>2</td><td>192.168.100.32/27</td><td>192.168.100.43 à .47</td><td>Teeworlds · 8303/UDP</td></tr><tr><td>3</td><td>192.168.100.64/27</td><td>192.168.100.75 à .79</td><td>Hedgewars · 46631/TCP</td></tr><tr><td>4</td><td>192.168.100.96/27</td><td>192.168.100.107 à .111</td><td>Hedgewars · 46631/TCP</td></tr><tr><td>5</td><td>192.168.100.128/27</td><td>192.168.100.139 à .143</td><td>Luanti · 30000/UDP</td></tr><tr><td>6</td><td>192.168.100.160/27</td><td>192.168.100.171 à .175</td><td>Luanti · 30000/UDP</td></tr></tbody></table></div><h5>Schéma réseau</h5><div class="svg-wrap" tabindex="0" role="region" aria-label="Schéma réseau du LAN"><svg viewBox="0 0 960 500" role="img" aria-labelledby="lan-t lan-d" xmlns="http://www.w3.org/2000/svg"><title id="lan-t">Schéma réseau reconstitué : switch central, six switches d’îlot, cinq ordinateurs par îlot</title><desc id="lan-d">Topologie en étoile : un seul câble relie chaque switch d’îlot au switch central, sans boucle.</desc><rect x="400" y="20" width="160" height="44" rx="8" class="sw"/><text x="480" y="47" text-anchor="middle" class="t">Switch central</text><text x="580" y="47" class="t2">1 câble par îlot · aucune boucle</text><path d="M480 64 V104 H80 V150" class="lk"/><rect x="15" y="150" width="130" height="36" rx="8" class="sw"/><text x="80" y="173" text-anchor="middle" class="t">Switch îlot 1</text><line x1="30" y1="186" x2="30" y2="391" class="lk2"/><line x1="30" y1="223" x2="44" y2="223" class="lk2"/><rect x="44" y="208" width="100" height="30" rx="6" class="pc"/><text x="94" y="227" text-anchor="middle" class="t3">PC 1 · .11</text><line x1="30" y1="265" x2="44" y2="265" class="lk2"/><rect x="44" y="250" width="100" height="30" rx="6" class="pc"/><text x="94" y="269" text-anchor="middle" class="t3">PC 2 · .12</text><line x1="30" y1="307" x2="44" y2="307" class="lk2"/><rect x="44" y="292" width="100" height="30" rx="6" class="pc"/><text x="94" y="311" text-anchor="middle" class="t3">PC 3 · .13</text><line x1="30" y1="349" x2="44" y2="349" class="lk2"/><rect x="44" y="334" width="100" height="30" rx="6" class="pc"/><text x="94" y="353" text-anchor="middle" class="t3">PC 4 · .14</text><line x1="30" y1="391" x2="44" y2="391" class="lk2"/><rect x="44" y="376" width="100" height="30" rx="6" class="pc"/><text x="94" y="395" text-anchor="middle" class="t3">PC 5 · .15</text><text x="80" y="440" text-anchor="middle" class="t2">192.168.100.0/27</text><text x="80" y="458" text-anchor="middle" class="t2">Jeu : Teeworlds</text><path d="M480 64 V104 H240 V150" class="lk"/><rect x="175" y="150" width="130" height="36" rx="8" class="sw"/><text x="240" y="173" text-anchor="middle" class="t">Switch îlot 2</text><line x1="190" y1="186" x2="190" y2="391" class="lk2"/><line x1="190" y1="223" x2="204" y2="223" class="lk2"/><rect x="204" y="208" width="100" height="30" rx="6" class="pc"/><text x="254" y="227" text-anchor="middle" class="t3">PC 1 · .43</text><line x1="190" y1="265" x2="204" y2="265" class="lk2"/><rect x="204" y="250" width="100" height="30" rx="6" class="pc"/><text x="254" y="269" text-anchor="middle" class="t3">PC 2 · .44</text><line x1="190" y1="307" x2="204" y2="307" class="lk2"/><rect x="204" y="292" width="100" height="30" rx="6" class="pc"/><text x="254" y="311" text-anchor="middle" class="t3">PC 3 · .45</text><line x1="190" y1="349" x2="204" y2="349" class="lk2"/><rect x="204" y="334" width="100" height="30" rx="6" class="pc"/><text x="254" y="353" text-anchor="middle" class="t3">PC 4 · .46</text><line x1="190" y1="391" x2="204" y2="391" class="lk2"/><rect x="204" y="376" width="100" height="30" rx="6" class="pc"/><text x="254" y="395" text-anchor="middle" class="t3">PC 5 · .47</text><text x="240" y="440" text-anchor="middle" class="t2">192.168.100.32/27</text><text x="240" y="458" text-anchor="middle" class="t2">Jeu : Teeworlds</text><path d="M480 64 V104 H400 V150" class="lk"/><rect x="335" y="150" width="130" height="36" rx="8" class="sw"/><text x="400" y="173" text-anchor="middle" class="t">Switch îlot 3</text><line x1="350" y1="186" x2="350" y2="391" class="lk2"/><line x1="350" y1="223" x2="364" y2="223" class="lk2"/><rect x="364" y="208" width="100" height="30" rx="6" class="pc"/><text x="414" y="227" text-anchor="middle" class="t3">PC 1 · .75</text><line x1="350" y1="265" x2="364" y2="265" class="lk2"/><rect x="364" y="250" width="100" height="30" rx="6" class="pc"/><text x="414" y="269" text-anchor="middle" class="t3">PC 2 · .76</text><line x1="350" y1="307" x2="364" y2="307" class="lk2"/><rect x="364" y="292" width="100" height="30" rx="6" class="pc"/><text x="414" y="311" text-anchor="middle" class="t3">PC 3 · .77</text><line x1="350" y1="349" x2="364" y2="349" class="lk2"/><rect x="364" y="334" width="100" height="30" rx="6" class="pc"/><text x="414" y="353" text-anchor="middle" class="t3">PC 4 · .78</text><line x1="350" y1="391" x2="364" y2="391" class="lk2"/><rect x="364" y="376" width="100" height="30" rx="6" class="pc"/><text x="414" y="395" text-anchor="middle" class="t3">PC 5 · .79</text><text x="400" y="440" text-anchor="middle" class="t2">192.168.100.64/27</text><text x="400" y="458" text-anchor="middle" class="t2">Jeu : Hedgewars</text><path d="M480 64 V104 H560 V150" class="lk"/><rect x="495" y="150" width="130" height="36" rx="8" class="sw"/><text x="560" y="173" text-anchor="middle" class="t">Switch îlot 4</text><line x1="510" y1="186" x2="510" y2="391" class="lk2"/><line x1="510" y1="223" x2="524" y2="223" class="lk2"/><rect x="524" y="208" width="100" height="30" rx="6" class="pc"/><text x="574" y="227" text-anchor="middle" class="t3">PC 1 · .107</text><line x1="510" y1="265" x2="524" y2="265" class="lk2"/><rect x="524" y="250" width="100" height="30" rx="6" class="pc"/><text x="574" y="269" text-anchor="middle" class="t3">PC 2 · .108</text><line x1="510" y1="307" x2="524" y2="307" class="lk2"/><rect x="524" y="292" width="100" height="30" rx="6" class="pc"/><text x="574" y="311" text-anchor="middle" class="t3">PC 3 · .109</text><line x1="510" y1="349" x2="524" y2="349" class="lk2"/><rect x="524" y="334" width="100" height="30" rx="6" class="pc"/><text x="574" y="353" text-anchor="middle" class="t3">PC 4 · .110</text><line x1="510" y1="391" x2="524" y2="391" class="lk2"/><rect x="524" y="376" width="100" height="30" rx="6" class="pc"/><text x="574" y="395" text-anchor="middle" class="t3">PC 5 · .111</text><text x="560" y="440" text-anchor="middle" class="t2">192.168.100.96/27</text><text x="560" y="458" text-anchor="middle" class="t2">Jeu : Hedgewars</text><path d="M480 64 V104 H720 V150" class="lk"/><rect x="655" y="150" width="130" height="36" rx="8" class="sw"/><text x="720" y="173" text-anchor="middle" class="t">Switch îlot 5</text><line x1="670" y1="186" x2="670" y2="391" class="lk2"/><line x1="670" y1="223" x2="684" y2="223" class="lk2"/><rect x="684" y="208" width="100" height="30" rx="6" class="pc"/><text x="734" y="227" text-anchor="middle" class="t3">PC 1 · .139</text><line x1="670" y1="265" x2="684" y2="265" class="lk2"/><rect x="684" y="250" width="100" height="30" rx="6" class="pc"/><text x="734" y="269" text-anchor="middle" class="t3">PC 2 · .140</text><line x1="670" y1="307" x2="684" y2="307" class="lk2"/><rect x="684" y="292" width="100" height="30" rx="6" class="pc"/><text x="734" y="311" text-anchor="middle" class="t3">PC 3 · .141</text><line x1="670" y1="349" x2="684" y2="349" class="lk2"/><rect x="684" y="334" width="100" height="30" rx="6" class="pc"/><text x="734" y="353" text-anchor="middle" class="t3">PC 4 · .142</text><line x1="670" y1="391" x2="684" y2="391" class="lk2"/><rect x="684" y="376" width="100" height="30" rx="6" class="pc"/><text x="734" y="395" text-anchor="middle" class="t3">PC 5 · .143</text><text x="720" y="440" text-anchor="middle" class="t2">192.168.100.128/27</text><text x="720" y="458" text-anchor="middle" class="t2">Jeu : Luanti</text><path d="M480 64 V104 H880 V150" class="lk"/><rect x="815" y="150" width="130" height="36" rx="8" class="sw"/><text x="880" y="173" text-anchor="middle" class="t">Switch îlot 6</text><line x1="830" y1="186" x2="830" y2="391" class="lk2"/><line x1="830" y1="223" x2="844" y2="223" class="lk2"/><rect x="844" y="208" width="100" height="30" rx="6" class="pc"/><text x="894" y="227" text-anchor="middle" class="t3">PC 1 · .171</text><line x1="830" y1="265" x2="844" y2="265" class="lk2"/><rect x="844" y="250" width="100" height="30" rx="6" class="pc"/><text x="894" y="269" text-anchor="middle" class="t3">PC 2 · .172</text><line x1="830" y1="307" x2="844" y2="307" class="lk2"/><rect x="844" y="292" width="100" height="30" rx="6" class="pc"/><text x="894" y="311" text-anchor="middle" class="t3">PC 3 · .173</text><line x1="830" y1="349" x2="844" y2="349" class="lk2"/><rect x="844" y="334" width="100" height="30" rx="6" class="pc"/><text x="894" y="353" text-anchor="middle" class="t3">PC 4 · .174</text><line x1="830" y1="391" x2="844" y2="391" class="lk2"/><rect x="844" y="376" width="100" height="30" rx="6" class="pc"/><text x="894" y="395" text-anchor="middle" class="t3">PC 5 · .175</text><text x="880" y="440" text-anchor="middle" class="t2">192.168.100.160/27</text><text x="880" y="458" text-anchor="middle" class="t2">Jeu : Luanti</text><text x="480" y="490" text-anchor="middle" class="t2">Masque initial 255.255.255.224 (/27) · masque final 255.255.255.0 (/24) · aucune passerelle</text></svg></div><p class="note">Plan d’adressage et schéma reconstitués à partir du sujet du TP : ils ne proviennent pas de captures prises pendant le TP.</p><h4>Compétences mobilisées</h4><ul class="chips"><li>C2 · Répondre aux incidents et aux demandes d’assistance et d’évolution</li><li>C4 · Travailler en mode projet</li><li>C5 · Mettre à disposition des utilisateurs un service informatique</li></ul></div></div></dialog><dialog class="modal" id="tp3" aria-labelledby="tp3-t"><div class="modal-in"><header class="modal-h"><div><p class="eyebrow">TP 3 · 9 novembre 2026</p><h3 id="tp3-t">Installation de GLPI avec Docker et gestion du parc informatique</h3></div><button class="icon-btn" data-close aria-label="Fermer la fenêtre"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></header><div class="modal-b"><h4>Contexte</h4><p>L’entreprise fictive GSB souhaite centraliser la gestion de son parc informatique et suivre les incidents rencontrés par ses utilisateurs. L’atelier, prévu en trois séances, répond à ce besoin avec GLPI déployé sous Docker.</p><h4>Objectifs</h4><ul><li>Déployer GLPI avec Docker.</li><li>Centraliser l’inventaire informatique.</li><li>Organiser les équipements et les utilisateurs.</li><li>Gérer les tickets d’assistance.</li><li>Sécuriser le service et ses données.</li></ul><h4>Outils</h4><ul class="tags"><li>Docker Desktop</li><li>Docker Compose</li><li>WSL2</li><li>GLPI</li><li>MariaDB</li><li>PowerShell</li><li>GLPI Agent</li></ul><h4>Principales manipulations</h4><p>Le TP propose d’installer Docker, de décrire GLPI et sa base MariaDB dans un fichier <code>docker-compose.yml</code>, de conserver les données avec des volumes, puis de sécuriser les comptes par défaut. Il couvre ensuite les entités et les utilisateurs, l’inventaire manuel et automatique (GLPI Agent), les logiciels et licences, les tickets d’assistance et la sauvegarde de la base.</p><p>Manipulation réalisée après le TP, le 6 décembre 2026 : vérification des versions avec <code>docker --version</code> (Docker <strong>29.9.3</strong>) et <code>docker compose version</code> (Compose <strong>v5.7.1</strong>). Une première commande <code>docker ps -a</code> a échoué, le moteur Docker étant injoignable ; après le démarrage de Docker Desktop, la même commande répond sans erreur et renvoie une liste de conteneurs vide.</p><figure><img src="assets/r3-docker.png" alt="Capture de la console Windows PowerShell : docker --version affiche Docker version 29.9.3, build 5457199 ; docker compose version affiche Docker Compose version v5.7.1 ; un premier docker ps -a échoue avec une erreur de connexion à l’API Docker ; un second docker ps -a affiche seulement les en-têtes du tableau, sans aucun conteneur" loading="lazy" width="1457" height="308"><figcaption>Versions de Docker et de Docker Compose, puis docker ps -a en erreur avant le démarrage de Docker Desktop et sans erreur ensuite. Le démarrage lui-même n’apparaît pas sur la capture.</figcaption></figure><h4>Compétences mobilisées</h4><ul class="chips"><li>C1 · Gérer le patrimoine informatique</li><li>C2 · Répondre aux incidents et aux demandes d’assistance et d’évolution</li><li>C5 · Mettre à disposition des utilisateurs un service informatique</li></ul></div></div></dialog>
+
+<button class="icon-btn" id="top" type="button" aria-label="Retour en haut de page"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg></button>
+<script>
+(function () {
+  var d = document, root = d.documentElement;
+  root.classList.add('js');
+  /* Thème clair / sombre (mémorisé dans le navigateur) */
+  var tbtn = d.getElementById('theme');
+  function label() { var dark = root.getAttribute('data-theme') === 'dark'; tbtn.setAttribute('aria-label', dark ? 'Activer le mode clair' : 'Activer le mode sombre'); }
+  tbtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch (e) {} label();
+  });
+  label();
+  /* Menu mobile */
+  var nav = d.querySelector('.nav'), mbtn = d.getElementById('menu');
+  mbtn.addEventListener('click', function () { var o = nav.classList.toggle('open'); mbtn.setAttribute('aria-expanded', o); });
+  d.querySelectorAll('.links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); mbtn.setAttribute('aria-expanded', 'false'); }); });
+  /* Fenêtres de détail des projets */
+  d.querySelectorAll('[data-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = d.getElementById(b.getAttribute('data-open'));
+      if (m.showModal) m.showModal(); else m.setAttribute('open', '');
+      root.classList.add('lock'); d.body.classList.add('lock');
+    });
+  });
+  d.querySelectorAll('dialog').forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m) m.close(); });
+    m.addEventListener('close', function () { d.body.classList.remove('lock'); });
+    m.querySelectorAll('[data-close]').forEach(function (c) { c.addEventListener('click', function () { m.close(); }); });
+  });
+  /* Retour en haut */
+  var top = d.getElementById('top');
+  function onScroll() { top.classList.toggle('show', window.scrollY > 600); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  /* Halo qui suit le pointeur sur les cartes */
+  d.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+  /* Apparition au défilement + lien actif du menu */
+  var rev = d.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    rev.forEach(function (r) { io.observe(r); });
+    var links = {}; d.querySelectorAll('.links a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var so = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === e.target.id); }); } }); }, { rootMargin: '-45% 0px -50% 0px' });
+    d.querySelectorAll('main section[id]').forEach(function (s) { so.observe(s); });
+  } else { rev.forEach(function (r) { r.classList.add('in'); }); }
+})();
+</script>
+</body>
+</html>
